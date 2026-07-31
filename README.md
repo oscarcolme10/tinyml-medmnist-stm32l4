@@ -19,16 +19,6 @@ in latency and memory, measured on-device.
 
 ![Float32 vs INT8 comparison](figures/comparison_chart.png)
 
-| Metric | Float32 | INT8 | INT8 gain |
-|---|---|---|---|
-| Test accuracy | 92.58 % | 92.08 % | −0.50 pts |
-| Latency (ms/img, @ 80 MHz) | 811.99 | 173.98 | **4.67× faster** |
-| Flash — total (weights + AI runtime) | 374.23 KiB | 120.79 KiB | ×3.10 |
-| RAM — total (activations + runtime) | 61.18 KiB | 26.04 KiB | ×2.35 |
-| cycles / MACC | 8.49 | 1.83 | — |
-| L476 flash used (of 1 MB) | 36.5 % | 11.8 % | — |
-| L476 RAM used (of 128 KB) | 47.8 % | 20.3 % | — |
-
 A few honest notes behind the numbers:
 
 - **Both models fit the L476.** Quantization is *not* required to fit — it buys roughly 3× more free
