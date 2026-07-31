@@ -1,0 +1,163 @@
+
+Analyzing model 
+C:/Users/oscar/STM32Cube/Repository//Packs/STMicroelectronics/X-CUBE-AI/10.2.1/Utilities/windows/stedgeai.exe analyze --target stm32l4 --name network_int8 -m C:/Users/oscar/OneDrive/Documentos/OSCAR/personal/cursos/ML_on_Arm/Final Project/models/bloodmnist_int8.tflite --compression none --verbosity 1 --workspace C:/Users/oscar/AppData/Local/Temp/mxAI_workspace927348578100294877634505981738 --output C:/Users/oscar/.stm32cubemx/network_int8_output 
+ST Edge AI Core v2.2.0-20266 2adc00962 
+Creating c (debug) info json file C:\Users\oscar\.stm32cubemx\network_int8_output\network_int8_c_info.json 
+  
+ Exec/report summary (analyze) 
+ ---------------------------------------------------------------------------------------------------------------------------------------- 
+ model file         :   C:\Users\oscar\OneDrive\Documentos\OSCAR\personal\cursos\ML_on_Arm\Final Project\models\bloodmnist_int8.tflite    
+ type               :   tflite                                                                                                            
+ c_name             :   network_int8                                                                                                      
+ compression        :   none                                                                                                              
+ options            :   allocate-inputs, allocate-outputs                                                                                 
+ optimization       :   balanced                                                                                                          
+ target/series      :   stm32l4                                                                                                           
+ workspace dir      :   C:\Users\oscar\AppData\Local\Temp\mxAI_workspace927348578100294877634505981738                                    
+ output dir         :   C:\Users\oscar\.stm32cubemx\network_int8_output                                                                   
+ model_fmt          :   ss/sa per channel                                                                                                 
+ model_name         :   bloodmnist_int8                                                                                                   
+ model_hash         :   0x921b3028d4afa58dcfb93d08d0ade5c1                                                                                
+ params #           :   90,808 items (89.45 KiB)                                                                                          
+ ---------------------------------------------------------------------------------------------------------------------------------------- 
+ input 1/1          :   'serving_default_input_layer0', int8(1x28x28x3), 2.30 KBytes, QLinear(0.003921569,-128,int8), activations         
+ output 1/1         :   'nl_15', int8(1x8), 8 Bytes, QLinear(0.003906250,-128,int8), activations                                          
+ macc               :   7,604,224                                                                                                         
+ weights (ro)       :   91,600 B (89.45 KiB) (1 segment) / -271,632(-74.8%) vs float model                                                
+ activations (rw)   :   20,928 B (20.44 KiB) (1 segment) *                                                                                
+ ram (total)        :   20,928 B (20.44 KiB) = 20,928 + 0 + 0                                                                             
+ ---------------------------------------------------------------------------------------------------------------------------------------- 
+ (*) 'input'/'output' buffers are allocated in the activations buffer 
+Computing AI RT data/code size (target=stm32l4).. 
+ Model name - bloodmnist_int8 
+ ------ ----------------------------------- ---------------------- --------------- ----------- -------------------------------- 
+ m_id   layer (original)                    oshape                 param/size             macc                     connected to 
+ ------ ----------------------------------- ---------------------- --------------- ----------- -------------------------------- 
+ 0      serving_default_input_layer0 ()     [b:1,h:28,w:28,c:3] 
+        conv2d_0 (CONV_2D)                  [b:1,h:28,w:28,c:16]   448/496             338,704     serving_default_input_layer0 
+        nl_0_nl (CONV_2D)                   [b:1,h:28,w:28,c:16]                        12,544                         conv2d_0 
+ ------ ----------------------------------- ---------------------- --------------- ----------- -------------------------------- 
+ 1      conv2d_1 (CONV_2D)                  [b:1,h:28,w:28,c:16]   2,320/2,368       1,806,352                          nl_0_nl 
+        nl_1_nl (CONV_2D)                   [b:1,h:28,w:28,c:16]                        12,544                         conv2d_1 
+ ------ ----------------------------------- ---------------------- --------------- ----------- -------------------------------- 
+ 2      pool_2 (MAX_POOL_2D)                [b:1,h:14,w:14,c:16]                        12,544                          nl_1_nl 
+ ------ ----------------------------------- ---------------------- --------------- ----------- -------------------------------- 
+ 3      conv2d_3 (CONV_2D)                  [b:1,h:14,w:14,c:32]   4,640/4,736         903,200                           pool_2 
+        nl_3_nl (CONV_2D)                   [b:1,h:14,w:14,c:32]                         6,272                         conv2d_3 
+ ------ ----------------------------------- ---------------------- --------------- ----------- -------------------------------- 
+ 4      conv2d_4 (CONV_2D)                  [b:1,h:14,w:14,c:32]   9,248/9,344       1,806,368                          nl_3_nl 
+        nl_4_nl (CONV_2D)                   [b:1,h:14,w:14,c:32]                         6,272                         conv2d_4 
+ ------ ----------------------------------- ---------------------- --------------- ----------- -------------------------------- 
+ 5      pool_5 (MAX_POOL_2D)                [b:1,h:7,w:7,c:32]                           6,272                          nl_4_nl 
+ ------ ----------------------------------- ---------------------- --------------- ----------- -------------------------------- 
+ 6      conv2d_6 (CONV_2D)                  [b:1,h:7,w:7,c:64]     18,496/18,688       903,232                           pool_5 
+        nl_6_nl (CONV_2D)                   [b:1,h:7,w:7,c:64]                           3,136                         conv2d_6 
+ ------ ----------------------------------- ---------------------- --------------- ----------- -------------------------------- 
+ 7      conv2d_7 (CONV_2D)                  [b:1,h:7,w:7,c:64]     36,928/37,120     1,806,400                          nl_6_nl 
+        nl_7_nl (CONV_2D)                   [b:1,h:7,w:7,c:64]                           3,136                         conv2d_7 
+ ------ ----------------------------------- ---------------------- --------------- ----------- -------------------------------- 
+ 8      pool_8 (MAX_POOL_2D)                [b:1,h:3,w:3,c:64]                           2,304                          nl_7_nl 
+ ------ ----------------------------------- ---------------------- --------------- ----------- -------------------------------- 
+ 12     reshape_12 (RESHAPE)                [b:1,c:576]                                                                  pool_8 
+ ------ ----------------------------------- ---------------------- --------------- ----------- -------------------------------- 
+ 13     sequential_1_dense_1_MatMul ()      [b:32,c:576]           18,432/18,432 
+        sequential_1_activ.._1_BiasAdd ()   [b:32]                 32/128 
+        gemm_13 (FULLY_CONNECTED)           [b:1,c:32]                                  18,464                       reshape_12 
+                                                                                                    sequential_1_dense_1_MatMul 
+                                                                                                 sequential_1_activ.._1_BiasAdd 
+        nl_13_nl (FULLY_CONNECTED)          [b:1,c:32]                                      32                          gemm_13 
+ ------ ----------------------------------- ---------------------- --------------- ----------- -------------------------------- 
+ 14     sequential_1_dense_1_2_MatMul ()    [b:8,c:32]             256/256 
+        sequential_1_dense_1_2_BiasAdd ()   [b:8]                  8/32 
+        gemm_14 (FULLY_CONNECTED)           [b:1,c:8]                                      264                         nl_13_nl 
+                                                                                                  sequential_1_dense_1_2_MatMul 
+                                                                                                 sequential_1_dense_1_2_BiasAdd 
+ ------ ----------------------------------- ---------------------- --------------- ----------- -------------------------------- 
+ 15     nl_15 (SOFTMAX)                     [b:1,c:8]                                      120                          gemm_14 
+ ------ ----------------------------------- ---------------------- --------------- ----------- -------------------------------- 
+ model: macc=7,648,160 weights=91,600 activations=-- io=-- 
+ Number of operations per c-layer 
+ ------- ------ --------------------------- ----------- ------------ 
+ c_id    m_id   name (type)                         #op         type 
+ ------- ------ --------------------------- ----------- ------------ 
+ 0       0      conv2d_0 (Conv2D)               338,704   smul_s8_s8 
+ 1       1      conv2d_1_pad_before (Pad)             0   smul_s8_s8 
+ 2       2      conv2d_1 (Conv2D)             1,818,896   smul_s8_s8 
+ 3       3      conv2d_3_pad_before (Pad)             0   smul_s8_s8 
+ 4       3      conv2d_3 (Conv2D)               903,200   smul_s8_s8 
+ 5       4      conv2d_4_pad_before (Pad)             0   smul_s8_s8 
+ 6       5      conv2d_4 (Conv2D)             1,812,640   smul_s8_s8 
+ 7       6      conv2d_6_pad_before (Pad)             0   smul_s8_s8 
+ 8       6      conv2d_6 (Conv2D)               903,232   smul_s8_s8 
+ 9       7      conv2d_7_pad_before (Pad)             0   smul_s8_s8 
+ 10      8      conv2d_7 (Conv2D)             1,808,704   smul_s8_s8 
+ 11      13     gemm_13 (Dense)                  18,464   smul_s8_s8 
+ 12      14     gemm_14 (Dense)                     264   smul_s8_s8 
+ 13      15     nl_15 (Nonlinearity)                120     op_s8_s8 
+ ------- ------ --------------------------- ----------- ------------ 
+ total                                        7,604,224 
+ Number of operation types 
+ ---------------- ----------- ----------- 
+ operation type             #           % 
+ ---------------- ----------- ----------- 
+ smul_s8_s8         7,604,104      100.0% 
+ op_s8_s8                 120        0.0% 
+ Complexity report (model) 
+ ------ ------------------------------- ------------------------- ------------------------- -------- 
+ m_id   name                            c_macc                    c_rom                     c_id 
+ ------ ------------------------------- ------------------------- ------------------------- -------- 
+ 0      serving_default_input_layer0    |||                4.5%   |                  0.5%   [0] 
+ 1      conv2d_1                        |                  0.0%   |                  0.0%   [1] 
+ 2      pool_2                          ||||||||||||||||  23.9%   |                  2.6%   [2] 
+ 3      conv2d_3                        ||||||||          11.9%   ||                 5.2%   [3, 4] 
+ 4      conv2d_4                        |                  0.0%   |                  0.0%   [5] 
+ 5      pool_5                          |||||||||||||||   23.8%   ||||              10.2%   [6] 
+ 6      conv2d_6                        ||||||||          11.9%   ||||||||          20.4%   [7, 8] 
+ 7      conv2d_7                        |                  0.0%   |                  0.0%   [9] 
+ 8      pool_8                          |||||||||||||||   23.8%   ||||||||||||||||  40.5%   [10] 
+ 13     sequential_1_dense_1_MatMul     |                  0.2%   ||||||||          20.3%   [11] 
+ 14     sequential_1_dense_1_2_MatMul   |                  0.0%   |                  0.3%   [12] 
+ 15     nl_15                           |                  0.0%   |                  0.0%   [13] 
+ ------ ------------------------------- ------------------------- ------------------------- -------- 
+ macc=7,604,224 weights=91,600 act=20,928 ram_io=0 
+ Requested memory size by section - "stm32l4" target 
+ ------------------------------ -------- -------- ------- -------- 
+ module                             text   rodata    data      bss 
+ ------------------------------ -------- -------- ------- -------- 
+ NetworkRuntime1020_CM4_GCC.a     23,460        0       0        0 
+ network_int8.o                    1,060    2,051   5,368      284 
+ network_int8_data.o                  48       16      88        0 
+ lib (toolchain)*                      0        0       0        0 
+ ------------------------------ -------- -------- ------- -------- 
+ RT total**                       24,568    2,067   5,456      284 
+ ------------------------------ -------- -------- ------- -------- 
+ weights                               0   91,600       0        0 
+ activations                           0        0       0   20,928 
+ io                                    0        0       0        0 
+ ------------------------------ -------- -------- ------- -------- 
+ TOTAL                            24,568   93,667   5,456   21,212 
+ ------------------------------ -------- -------- ------- -------- 
+ *  toolchain objects (libm/libgcc*) 
+ ** RT AI runtime objects (kernels+infrastructure) 
+  Summary - "stm32l4" target 
+  --------------------------------------------------- 
+               FLASH (ro)      %*   RAM (rw)       % 
+  --------------------------------------------------- 
+  RT total         32,091   25.9%      5,740   21.5% 
+  --------------------------------------------------- 
+  TOTAL           123,691             26,668 
+  --------------------------------------------------- 
+  *  rt/total 
+Creating txt report file C:\Users\oscar\.stm32cubemx\network_int8_output\network_int8_analyze_report.txt 
+elapsed time (analyze): 94.162s 
+Model file:      bloodmnist_int8.tflite 
+Total Flash:     123691 B (120.79 KiB) 
+    Weights:     91600 B (89.45 KiB) 
+    Library:     32091 B (31.34 KiB) 
+Total Ram:       26668 B (26.04 KiB) 
+    Activations: 20928 B (20.44 KiB) 
+    Library:     5740 B (5.61 KiB) 
+    Input:       2353 B (2.30 KiB included in Activations) 
+    Output:      8 B (included in Activations) 
+Done 
+Analyze complete on AI model
